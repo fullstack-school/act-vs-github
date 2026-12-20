@@ -1,0 +1,28 @@
+{
+  "name": "act-vs-github",
+  "private": true,
+  "type": "module",
+  "description": "Real CI jobs run by act and by GitHub on the same ubuntu-24.04 runner type: which pass on one side and fail on the other, and how long each takes.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "test:db": "node --test test/db/*.test.ts",
+    "report": "node scripts/report.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "@types/pg": "8.23.1"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

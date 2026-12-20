@@ -1,0 +1,19 @@
+# A job that declares read-only permissions, then tries to write a commit status with GITHUB_TOKEN.
+name: probe-token
+on: [workflow_call, workflow_dispatch]
+jobs:
+  # #region token
+  status:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Write a commit status (needs statuses write)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -fsS -o /dev/null -w '%{http_code}\n' -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/statuses/${{ github.sha }}" \
+            -d '{"state":"success","context":"probe-token"}'
+  # #endregion

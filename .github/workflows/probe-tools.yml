@@ -1,0 +1,12 @@
+# Tools a step can assume on GitHub's ubuntu-24.04 image. Prints each missing one and fails if any is.
+name: probe-tools
+on: [workflow_call, workflow_dispatch]
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          missing=""
+          for t in psql gh jq aws; do command -v "$t" >/dev/null || missing="$missing $t"; done
+          echo "missing:${missing:- none}"
+          test -z "$missing"

@@ -1,0 +1,11 @@
+# A job limited to one minute, with a step that takes 75 seconds: a hung test, say.
+name: probe-timeout
+on: [workflow_call, workflow_dispatch]
+jobs:
+  # #region timeout
+  slow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - run: sleep 75
+  # #endregion

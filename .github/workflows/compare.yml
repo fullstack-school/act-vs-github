@@ -1,0 +1,65 @@
+# Runs every probe twice on the same runner type: as GitHub runs it, and under act v0.2.99 inside one job.
+# Dispatch only: several probes are meant to fail on one side, so this never runs on push.
+name: compare
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gh-postgres-localhost:
+    uses: ./.github/workflows/probe-postgres-localhost.yml
+  gh-postgres-label:
+    uses: ./.github/workflows/probe-postgres-label.yml
+  gh-artifacts:
+    uses: ./.github/workflows/probe-artifacts.yml
+  gh-cache:
+    uses: ./.github/workflows/probe-cache.yml
+  gh-token:
+    permissions:
+      contents: read
+      statuses: write
+    uses: ./.github/workflows/probe-token.yml
+  gh-fixture:
+    uses: ./.github/workflows/probe-fixture.yml
+  gh-timeout:
+    uses: ./.github/workflows/probe-timeout.yml
+  gh-tools:
+    uses: ./.github/workflows/probe-tools.yml
+
+  act:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run every probe under act
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: scripts/act-leg.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: act-results, path: results }
+
+  report:
+    needs: [gh-postgres-localhost, gh-postgres-label, gh-artifacts, gh-cache, gh-token, gh-fixture, gh-timeout, gh-tools, act]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc }
+      - uses: actions/download-artifact@v8
+        with: { name: act-results, path: results }
+      - name: GitHub's side, from the API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100" > results/github-jobs.json
+          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq '{id, head_sha, run_started_at, html_url}' > results/run.json
+      - run: node scripts/report.ts results >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with: { name: compare-results, path: results }

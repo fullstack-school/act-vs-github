@@ -1,0 +1,18 @@
+# actions/cache saves in one job and restores in the next; the second job fails on a miss.
+name: probe-cache
+on: [workflow_call, workflow_dispatch]
+jobs:
+  save:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: mkdir -p .probe-cache && echo "${{ github.run_id }}" > .probe-cache/id
+      - uses: actions/cache/save@v6
+        with: { path: .probe-cache, key: 'probe-${{ github.run_id }}-${{ github.run_attempt }}' }
+  restore:
+    needs: save
+    runs-on: ubuntu-24.04
+    steps:
+      - id: cache
+        uses: actions/cache/restore@v6
+        with: { path: .probe-cache, key: 'probe-${{ github.run_id }}-${{ github.run_attempt }}' }
+      - run: test "${{ steps.cache.outputs.cache-hit }}" = true && cat .probe-cache/id

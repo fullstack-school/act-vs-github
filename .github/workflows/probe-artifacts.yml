@@ -1,0 +1,17 @@
+# One job uploads a build output, the next downloads it: the usual build-then-test split.
+name: probe-artifacts
+on: [workflow_call, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: mkdir -p dist && date -u > dist/built-at.txt
+      - uses: actions/upload-artifact@v7
+        with: { name: dist, path: dist }
+  verify:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: dist, path: dist }
+      - run: cat dist/built-at.txt

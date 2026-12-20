@@ -1,0 +1,11 @@
+# A test that reads a fixture file. The file exists in the working tree but was never committed.
+name: probe-fixture
+on: [workflow_call, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc }
+      - run: node --test test/probe/fixture.test.ts

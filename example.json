@@ -1,0 +1,7 @@
+{
+  "name": "act-vs-github",
+  "title": "How to run GitHub Actions locally with act (and what it gets wrong)",
+  "article": "https://fullstack.school/run-github-actions-locally/",
+  "measured": { "on": "", "items": [] },
+  "tryInXano": false
+}
