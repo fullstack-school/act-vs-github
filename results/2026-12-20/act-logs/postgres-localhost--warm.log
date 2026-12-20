@@ -1,0 +1,14 @@
+time="2026-12-20T03:22:14Z" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+[probe-postgres-localhost/test] ⭐ Run Set up job
+[probe-postgres-localhost/test] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[probe-postgres-localhost/test]   🐳  docker pull image=postgres:18-alpine platform= username= forcePull=false
+[probe-postgres-localhost/test]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=false
+[probe-postgres-localhost/test] Cleaning up services for job test
+[probe-postgres-localhost/test] Cleaning up network for job test, and network name is: act-probe-postgres-localhost-test-a0dd6cd44ed9474c7aaf4ccf43793f7fef77ca2e6f985da40ea0421eb2b17a72-test-network
+[probe-postgres-localhost/test]   🐳  docker pull image=postgres:18-alpine platform= username= forcePull=false
+[probe-postgres-localhost/test]   🐳  docker create image=postgres:18-alpine platform= entrypoint=[] cmd=[] network="act-probe-postgres-localhost-test-a0dd6cd44ed9474c7aaf4ccf43793f7fef77ca2e6f985da40ea0421eb2b17a72-test-network"
+[probe-postgres-localhost/test]   🐳  docker run image=postgres:18-alpine platform= entrypoint=[] cmd=[] network="act-probe-postgres-localhost-test-a0dd6cd44ed9474c7aaf4ccf43793f7fef77ca2e6f985da40ea0421eb2b17a72-test-network"
+[probe-postgres-localhost/test] failed to start container: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint act-probe-postgres-localhost-test-a0dd6cd44ed9474c7aaf4ccf43793-af412e4cd3d9d52f9b72987fd39a03a5e74b2127f6a3360d69eccfddbdd7f4de (e35469848c9751989d79c7e3b4d243e61476a9614018fe122b24308b0d5e11a6): Bind for 0.0.0.0:5432 failed: port is already allocated
+[probe-postgres-localhost/test]   ❌  Failure - Set up job
+[probe-postgres-localhost/test] 🏁  Job failed
+Error: failed to start container: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint act-probe-postgres-localhost-test-a0dd6cd44ed9474c7aaf4ccf43793-af412e4cd3d9d52f9b72987fd39a03a5e74b2127f6a3360d69eccfddbdd7f4de (e35469848c9751989d79c7e3b4d243e61476a9614018fe122b24308b0d5e11a6): Bind for 0.0.0.0:5432 failed: port is already allocated

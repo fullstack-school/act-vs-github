@@ -1,0 +1,16 @@
+time="2026-12-20T03:20:52Z" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+[probe-token/status] ⭐ Run Set up job
+[probe-token/status] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[probe-token/status]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=false
+[probe-token/status]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-token/status]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-token/status]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[probe-token/status]   ✅  Success - Set up job
+[probe-token/status] ⭐ Run Main Write a commit status (needs statuses write)
+[probe-token/status]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/0] user= workdir=
+[probe-token/status]   | 201
+[probe-token/status]   ✅  Success - Main Write a commit status (needs statuses write) [437.709982ms]
+[probe-token/status] ⭐ Run Complete job
+[probe-token/status] Cleaning up container for job status
+[probe-token/status]   ✅  Success - Complete job
+[probe-token/status] 🏁  Job succeeded

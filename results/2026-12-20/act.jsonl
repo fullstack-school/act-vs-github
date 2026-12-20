@@ -1,0 +1,17 @@
+{"probe":"postgres-localhost","variant":"first-run","exit":1,"seconds":0.2,"skippedJobs":0}
+{"probe":"postgres-localhost","variant":"medium-defaults","exit":0,"seconds":0.3,"skippedJobs":1}
+{"probe":"image-pull","variant":"catthehacker/ubuntu:act-24.04","exit":0,"seconds":24.1,"skippedJobs":0}
+{"probe":"postgres-localhost","variant":"mapped","exit":0,"seconds":32.1,"skippedJobs":0}
+{"probe":"postgres-label","variant":"mapped","exit":1,"seconds":6.0,"skippedJobs":0}
+{"probe":"artifacts","variant":"no-server","exit":1,"seconds":11.2,"skippedJobs":0}
+{"probe":"artifacts","variant":"artifact-server","exit":1,"seconds":85.0,"skippedJobs":0}
+{"probe":"artifacts-v4","variant":"artifact-server","exit":0,"seconds":18.5,"skippedJobs":0}
+{"probe":"cache","variant":"mapped","exit":0,"seconds":62.2,"skippedJobs":0}
+{"probe":"token","variant":"gh-fallback","exit":0,"seconds":0.7,"skippedJobs":0}
+{"probe":"token","variant":"with-token","exit":0,"seconds":0.7,"skippedJobs":0}
+{"probe":"token","variant":"no-token","exit":1,"seconds":0.5,"skippedJobs":0}
+{"probe":"fixture","variant":"committed-only","exit":1,"seconds":1.6,"skippedJobs":0}
+{"probe":"fixture","variant":"untracked-file","exit":0,"seconds":3.3,"skippedJobs":0}
+{"probe":"timeout","variant":"mapped","exit":0,"seconds":75.3,"skippedJobs":0}
+{"probe":"tools","variant":"mapped","exit":1,"seconds":0.3,"skippedJobs":0}
+{"probe":"postgres-localhost","variant":"warm","exit":1,"seconds":0.2,"skippedJobs":0}

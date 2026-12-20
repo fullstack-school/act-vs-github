@@ -1,0 +1,2 @@
+time="2026-12-20T03:16:52Z" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+[probe-postgres-localhost/test] 🚧  Skipping unsupported platform -- Try running with `-P ubuntu-24.04=...`

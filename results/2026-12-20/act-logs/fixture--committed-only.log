@@ -1,0 +1,63 @@
+time="2026-12-20T03:20:53Z" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+[probe-fixture/test] ⭐ Run Set up job
+[probe-fixture/test] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[probe-fixture/test]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=false
+[probe-fixture/test]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-fixture/test]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-fixture/test]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[probe-fixture/test]   ✅  Success - Set up job
+[probe-fixture/test]   ☁  git clone 'https://github.com/actions/setup-node' # ref=v7
+[probe-fixture/test] ⭐ Run Main actions/checkout@v7
+[probe-fixture/test]   🐳  docker cp src=/home/runner/work/act-vs-github/act-vs-github/. dst=/home/runner/work/act-vs-github/act-vs-github
+[probe-fixture/test]   ✅  Success - Main actions/checkout@v7 [22.678948ms]
+[probe-fixture/test] ⭐ Run Main actions/setup-node@v7
+[probe-fixture/test]   🐳  docker cp src=/home/runner/.cache/act/actions-setup-node@v7/ dst=/var/run/act/actions/actions-setup-node@v7/
+[probe-fixture/test]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.24.0/x64/bin/node /var/run/act/actions/actions-setup-node@v7/dist/setup/index.js] user= workdir=
+[probe-fixture/test]   | Node version file is not TOML file
+[probe-fixture/test]   | Resolved .nvmrc as 24
+[probe-fixture/test]   | Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+[probe-fixture/test]   ❓  ::group::Environment details
+[probe-fixture/test]   | node: v24.24.0
+[probe-fixture/test]   | npm: 11.21.3
+[probe-fixture/test]   | yarn: 
+[probe-fixture/test]   ❓  ::endgroup::
+[probe-fixture/test]   ❓ add-matcher /run/act/actions/actions-setup-node@v7/.github/tsc.json
+[probe-fixture/test]   ❓ add-matcher /run/act/actions/actions-setup-node@v7/.github/eslint-stylish.json
+[probe-fixture/test]   ❓ add-matcher /run/act/actions/actions-setup-node@v7/.github/eslint-compact.json
+[probe-fixture/test]   ✅  Success - Main actions/setup-node@v7 [510.94071ms]
+[probe-fixture/test]   ⚙  ::set-output:: node-version=v24.24.0
+[probe-fixture/test]   ⚙  ::add-path:: /opt/hostedtoolcache/node/24.24.0/x64/bin
+[probe-fixture/test] ⭐ Run Main node --test test/probe/fixture.test.ts
+[probe-fixture/test]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/2] user= workdir=
+[probe-fixture/test]   | ✖ reads the seed file the test depends on (0.53632ms)
+[probe-fixture/test]   | ℹ tests 1
+[probe-fixture/test]   | ℹ suites 0
+[probe-fixture/test]   | ℹ pass 0
+[probe-fixture/test]   | ℹ fail 1
+[probe-fixture/test]   | ℹ cancelled 0
+[probe-fixture/test]   | ℹ skipped 0
+[probe-fixture/test]   | ℹ todo 0
+[probe-fixture/test]   | ℹ duration_ms 71.100497
+[probe-fixture/test]   | 
+[probe-fixture/test]   | ✖ failing tests:
+[probe-fixture/test]   | 
+[probe-fixture/test]   | test at test/probe/fixture.test.ts:7:1
+[probe-fixture/test]   | ✖ reads the seed file the test depends on (0.53632ms)
+[probe-fixture/test]   |   Error: ENOENT: no such file or directory, open 'fixtures/local-seed.json'
+[probe-fixture/test]   |       at readFileSync (node:fs:487:20)
+[probe-fixture/test]   |       at TestContext.<anonymous> (file:///home/runner/work/act-vs-github/act-vs-github/test/probe/fixture.test.ts:8:27)
+[probe-fixture/test]   |       at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+[probe-fixture/test]   |       at Test.run (node:internal/test_runner/test:1432:25)
+[probe-fixture/test]   |       at Test.start (node:internal/test_runner/test:1292:17)
+[probe-fixture/test]   |       at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+[probe-fixture/test]   |     errno: -2,
+[probe-fixture/test]   |     code: 'ENOENT',
+[probe-fixture/test]   |     syscall: 'open',
+[probe-fixture/test]   |     path: 'fixtures/local-seed.json'
+[probe-fixture/test]   |   }
+[probe-fixture/test]   ❌  Failure - Main node --test test/probe/fixture.test.ts [143.646979ms]
+[probe-fixture/test] exitcode '1': failure
+[probe-fixture/test] ⭐ Run Complete job
+[probe-fixture/test]   ✅  Success - Complete job
+[probe-fixture/test] 🏁  Job failed
+Error: Job 'test' failed

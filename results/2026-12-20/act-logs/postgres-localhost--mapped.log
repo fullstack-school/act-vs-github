@@ -1,0 +1,87 @@
+time="2026-12-20T03:17:16Z" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+[probe-postgres-localhost/test] ⭐ Run Set up job
+[probe-postgres-localhost/test] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[probe-postgres-localhost/test]   🐳  docker pull image=postgres:18-alpine platform= username= forcePull=false
+[probe-postgres-localhost/test] using DockerAuthConfig authentication for docker pull
+[probe-postgres-localhost/test]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=false
+[probe-postgres-localhost/test] Cleaning up services for job test
+[probe-postgres-localhost/test] Cleaning up network for job test, and network name is: act-probe-postgres-localhost-test-a0dd6cd44ed9474c7aaf4ccf43793f7fef77ca2e6f985da40ea0421eb2b17a72-test-network
+[probe-postgres-localhost/test]   🐳  docker pull image=postgres:18-alpine platform= username= forcePull=false
+[probe-postgres-localhost/test]   🐳  docker create image=postgres:18-alpine platform= entrypoint=[] cmd=[] network="act-probe-postgres-localhost-test-a0dd6cd44ed9474c7aaf4ccf43793f7fef77ca2e6f985da40ea0421eb2b17a72-test-network"
+[probe-postgres-localhost/test]   🐳  docker run image=postgres:18-alpine platform= entrypoint=[] cmd=[] network="act-probe-postgres-localhost-test-a0dd6cd44ed9474c7aaf4ccf43793f7fef77ca2e6f985da40ea0421eb2b17a72-test-network"
+[probe-postgres-localhost/test]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-postgres-localhost/test]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-postgres-localhost/test] container health of c03e35434eceaf2217cff51197025c4f480b53d4495c802c3b8ef81bca58cb20 (postgres:18-alpine) is starting
+[probe-postgres-localhost/test] container health of c03e35434eceaf2217cff51197025c4f480b53d4495c802c3b8ef81bca58cb20 (postgres:18-alpine) is healthy
+[probe-postgres-localhost/test]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[probe-postgres-localhost/test]   ✅  Success - Set up job
+[probe-postgres-localhost/test]   ☁  git clone 'https://github.com/actions/setup-node' # ref=v7
+[probe-postgres-localhost/test] ⭐ Run Main actions/checkout@v7
+[probe-postgres-localhost/test]   🐳  docker cp src=/home/runner/work/act-vs-github/act-vs-github/. dst=/home/runner/work/act-vs-github/act-vs-github
+[probe-postgres-localhost/test]   ✅  Success - Main actions/checkout@v7 [21.812402ms]
+[probe-postgres-localhost/test] ⭐ Run Main actions/setup-node@v7
+[probe-postgres-localhost/test]   🐳  docker cp src=/home/runner/.cache/act/actions-setup-node@v7/ dst=/var/run/act/actions/actions-setup-node@v7/
+[probe-postgres-localhost/test]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.24.0/x64/bin/node /var/run/act/actions/actions-setup-node@v7/dist/setup/index.js] user= workdir=
+[probe-postgres-localhost/test]   | Node version file is not TOML file
+[probe-postgres-localhost/test]   | Resolved .nvmrc as 24
+[probe-postgres-localhost/test]   | Attempting to download 24...
+[probe-postgres-localhost/test]   | Acquiring 24.24.0 - x64 from https://github.com/actions/node-versions/releases/download/24.24.0-48338632632/node-24.24.0-linux-x64.tar.gz
+[probe-postgres-localhost/test]   | Extracting ...
+[probe-postgres-localhost/test]   | [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /tmp/0372f432-6767-4879-94af-9dddeb2a6445 -f /tmp/39aa9a63-db86-4667-adf4-b4cd9bbd45bd
+[probe-postgres-localhost/test]   | Adding to the cache ...
+[probe-postgres-localhost/test]   ❓  ::group::Environment details
+[probe-postgres-localhost/test]   | node: v24.24.0
+[probe-postgres-localhost/test]   | npm: 11.21.3
+[probe-postgres-localhost/test]   | yarn: 
+[probe-postgres-localhost/test]   ❓  ::endgroup::
+[probe-postgres-localhost/test]   | [command]/opt/hostedtoolcache/node/24.24.0/x64/bin/npm config get cache
+[probe-postgres-localhost/test]   | /root/.npm
+[probe-postgres-localhost/test]   | npm cache is not found
+[probe-postgres-localhost/test]   ❓ add-matcher /run/act/actions/actions-setup-node@v7/.github/tsc.json
+[probe-postgres-localhost/test]   ❓ add-matcher /run/act/actions/actions-setup-node@v7/.github/eslint-stylish.json
+[probe-postgres-localhost/test]   ❓ add-matcher /run/act/actions/actions-setup-node@v7/.github/eslint-compact.json
+[probe-postgres-localhost/test]   ✅  Success - Main actions/setup-node@v7 [4.563020954s]
+[probe-postgres-localhost/test]   ⚙  ::set-output:: cache-hit=false
+[probe-postgres-localhost/test]   ⚙  ::set-output:: cache-matched-key=
+[probe-postgres-localhost/test]   ⚙  ::set-output:: node-version=v24.24.0
+[probe-postgres-localhost/test]   ⚙  ::set-output:: cache-primary-key=node-cache-Linux-x64-npm-18761e9a5efde81bdf7b251f5f7d5e3244a73fe5a2c247a03ec3c337e4518342
+[probe-postgres-localhost/test]   ⚙  ::add-path:: /opt/hostedtoolcache/node/24.24.0/x64/bin
+[probe-postgres-localhost/test] ⭐ Run Main npm ci
+[probe-postgres-localhost/test]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/2] user= workdir=
+[probe-postgres-localhost/test]   | 
+[probe-postgres-localhost/test]   | added 21 packages, and audited 22 packages in 1s
+[probe-postgres-localhost/test]   | 
+[probe-postgres-localhost/test]   | 1 package is looking for funding
+[probe-postgres-localhost/test]   |   run `npm fund` for details
+[probe-postgres-localhost/test]   | 
+[probe-postgres-localhost/test]   | found 0 vulnerabilities
+[probe-postgres-localhost/test]   ✅  Success - Main npm ci [1.193871313s]
+[probe-postgres-localhost/test] ⭐ Run Main npm run test:db
+[probe-postgres-localhost/test]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/3] user= workdir=
+[probe-postgres-localhost/test]   | 
+[probe-postgres-localhost/test]   | > test:db
+[probe-postgres-localhost/test]   | > node --test test/db/*.test.ts
+[probe-postgres-localhost/test]   | 
+[probe-postgres-localhost/test]   | ✔ writes and reads a note in the Postgres from DATABASE_URL (36.840806ms)
+[probe-postgres-localhost/test]   | ℹ tests 1
+[probe-postgres-localhost/test]   | ℹ suites 0
+[probe-postgres-localhost/test]   | ℹ pass 1
+[probe-postgres-localhost/test]   | ℹ fail 0
+[probe-postgres-localhost/test]   | ℹ cancelled 0
+[probe-postgres-localhost/test]   | ℹ skipped 0
+[probe-postgres-localhost/test]   | ℹ todo 0
+[probe-postgres-localhost/test]   | ℹ duration_ms 133.402336
+[probe-postgres-localhost/test]   ✅  Success - Main npm run test:db [273.173643ms]
+[probe-postgres-localhost/test] ⭐ Run Post actions/setup-node@v7
+[probe-postgres-localhost/test]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.24.0/x64/bin/node /var/run/act/actions/actions-setup-node@v7/dist/cache-save/index.js] user= workdir=
+[probe-postgres-localhost/test]   | [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/act-vs-github/act-vs-github --files-from manifest.txt --use-compress-program zstdmt
+[probe-postgres-localhost/test]   | Cache Size: ~42 MB (44504566 B)
+[probe-postgres-localhost/test]   | Cache saved successfully
+[probe-postgres-localhost/test]   | Cache saved with the key: node-cache-Linux-x64-npm-18761e9a5efde81bdf7b251f5f7d5e3244a73fe5a2c247a03ec3c337e4518342
+[probe-postgres-localhost/test]   ✅  Success - Post actions/setup-node@v7 [309.790464ms]
+[probe-postgres-localhost/test] ⭐ Run Complete job
+[probe-postgres-localhost/test] Cleaning up container for job test
+[probe-postgres-localhost/test] Cleaning up services for job test
+[probe-postgres-localhost/test] Cleaning up network for job test, and network name is: act-probe-postgres-localhost-test-a0dd6cd44ed9474c7aaf4ccf43793f7fef77ca2e6f985da40ea0421eb2b17a72-test-network
+[probe-postgres-localhost/test]   ✅  Success - Complete job
+[probe-postgres-localhost/test] 🏁  Job succeeded

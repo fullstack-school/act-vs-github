@@ -2,6 +2,14 @@
   "name": "act-vs-github",
   "title": "How to run GitHub Actions locally with act (and what it gets wrong)",
   "article": "https://fullstack.school/run-github-actions-locally/",
-  "measured": { "on": "", "items": [] },
+  "proves": "Nine CI jobs run by GitHub and by act 0.2.99 on one runner type: the ones that pass locally and fail on GitHub, and the other way round.",
+  "measured": {
+    "on": "20 Dec 2026 · GitHub ubuntu-24.04 runner (image 20261129.29.1) · act 0.2.99 · catthehacker/ubuntu:act-24.04 · compare run 50574726907",
+    "items": [
+      { "value": "3", "label": "jobs that failed on GitHub and passed under act: a token write, an untracked fixture, timeout-minutes" },
+      { "value": "exit 0", "label": "act's exit code when it skipped a runs-on: ubuntu-24.04 job it had no image for" },
+      { "value": "32 s vs 16 s", "label": "the Postgres service job under act (image pulled) and on GitHub from queued to done" }
+    ]
+  },
   "tryInXano": false
 }

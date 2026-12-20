@@ -1,0 +1,35 @@
+time="2026-12-20T03:18:06Z" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+time="2026-12-20T03:18:06Z" level=info msg="Start server on http://127.0.0.1:34567"
+[probe-artifacts/build] ⭐ Run Set up job
+[probe-artifacts/build] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[probe-artifacts/build]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=false
+[probe-artifacts/build]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-artifacts/build]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-artifacts/build]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[probe-artifacts/build]   ✅  Success - Set up job
+[probe-artifacts/build]   ☁  git clone 'https://github.com/actions/upload-artifact' # ref=v7
+[probe-artifacts/build] ⭐ Run Main mkdir -p dist && date -u > dist/built-at.txt
+[probe-artifacts/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/0] user= workdir=
+[probe-artifacts/build]   ✅  Success - Main mkdir -p dist && date -u > dist/built-at.txt [45.374995ms]
+[probe-artifacts/build] ⭐ Run Main actions/upload-artifact@v7
+[probe-artifacts/build]   🐳  docker cp src=/home/runner/.cache/act/actions-upload-artifact@v7/ dst=/var/run/act/actions/actions-upload-artifact@v7/
+[probe-artifacts/build]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.24.0/x64/bin/node /var/run/act/actions/actions-upload-artifact@v7/dist/upload/index.js] user= workdir=
+[probe-artifacts/build]   | With the provided path, there will be 1 file uploaded
+[probe-artifacts/build]   | Artifact name is valid!
+[probe-artifacts/build]   | Root directory input is valid!
+time="2026-12-20T03:18:07Z" level=error msg="Error decode request body: proto: (line 1:92): unknown field \"mime_type\""
+[probe-artifacts/build]   | Attempt 1 of 5 failed with error: Unexpected end of JSON input. Retrying request in 8000 ms...
+time="2026-12-20T03:18:15Z" level=error msg="Error decode request body: proto: (line 1:92): unknown field \"mime_type\""
+[probe-artifacts/build]   | Attempt 2 of 5 failed with error: Unexpected end of JSON input. Retrying request in 16506 ms...
+time="2026-12-20T03:18:32Z" level=error msg="Error decode request body: proto: (line 1:92): unknown field \"mime_type\""
+[probe-artifacts/build]   | Attempt 3 of 5 failed with error: Unexpected end of JSON input. Retrying request in 21256 ms...
+time="2026-12-20T03:18:53Z" level=error msg="Error decode request body: proto: (line 1:92): unknown field \"mime_type\""
+[probe-artifacts/build]   | Attempt 4 of 5 failed with error: Unexpected end of JSON input. Retrying request in 37708 ms...
+time="2026-12-20T03:19:31Z" level=error msg="Error decode request body: proto: (line 1:92): unknown field \"mime_type\""
+[probe-artifacts/build]   ❗  ::error::Failed to CreateArtifact: Failed to make request after 5 attempts: Unexpected end of JSON input
+[probe-artifacts/build]   ❌  Failure - Main actions/upload-artifact@v7 [1m23.842699509s]
+[probe-artifacts/build] exitcode '1': failure
+[probe-artifacts/build] ⭐ Run Complete job
+[probe-artifacts/build]   ✅  Success - Complete job
+[probe-artifacts/build] 🏁  Job failed
+Error: Job 'build' failed

@@ -1,0 +1,15 @@
+time="2026-12-20T03:20:58Z" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+[probe-timeout/slow] ⭐ Run Set up job
+[probe-timeout/slow] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[probe-timeout/slow]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=false
+[probe-timeout/slow]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-timeout/slow]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-timeout/slow]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[probe-timeout/slow]   ✅  Success - Set up job
+[probe-timeout/slow] ⭐ Run Main sleep 75
+[probe-timeout/slow]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/0] user= workdir=
+[probe-timeout/slow]   ✅  Success - Main sleep 75 [1m15.043198373s]
+[probe-timeout/slow] ⭐ Run Complete job
+[probe-timeout/slow] Cleaning up container for job slow
+[probe-timeout/slow]   ✅  Success - Complete job
+[probe-timeout/slow] 🏁  Job succeeded

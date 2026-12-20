@@ -1,0 +1,71 @@
+time="2026-12-20T03:19:31Z" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+time="2026-12-20T03:19:31Z" level=info msg="Start server on http://127.0.0.1:34567"
+[probe-artifacts-v4/build] ⭐ Run Set up job
+[probe-artifacts-v4/build] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[probe-artifacts-v4/build]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=false
+[probe-artifacts-v4/build]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-artifacts-v4/build]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-artifacts-v4/build]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[probe-artifacts-v4/build]   ✅  Success - Set up job
+[probe-artifacts-v4/build]   ☁  git clone 'https://github.com/actions/upload-artifact' # ref=v4
+[probe-artifacts-v4/build] ⭐ Run Main mkdir -p dist && date -u > dist/built-at.txt
+[probe-artifacts-v4/build]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/0] user= workdir=
+[probe-artifacts-v4/build]   ✅  Success - Main mkdir -p dist && date -u > dist/built-at.txt [44.194481ms]
+[probe-artifacts-v4/build] ⭐ Run Main actions/upload-artifact@v4
+[probe-artifacts-v4/build]   🐳  docker cp src=/home/runner/.cache/act/actions-upload-artifact@v4/ dst=/var/run/act/actions/actions-upload-artifact@v4/
+[probe-artifacts-v4/build]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.24.0/x64/bin/node /var/run/act/actions/actions-upload-artifact@v4/dist/upload/index.js] user= workdir=
+[probe-artifacts-v4/build]   | (node:38) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[probe-artifacts-v4/build]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[probe-artifacts-v4/build]   | With the provided path, there will be 1 file uploaded
+[probe-artifacts-v4/build]   | Artifact name is valid!
+[probe-artifacts-v4/build]   | Root directory input is valid!
+[probe-artifacts-v4/build]   | Beginning upload of artifact content to blob storage
+[probe-artifacts-v4/build]   | (node:38) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[probe-artifacts-v4/build]   | Uploaded bytes 169
+[probe-artifacts-v4/build]   | Finished uploading artifact content to blob storage!
+[probe-artifacts-v4/build]   | SHA256 digest of uploaded artifact zip is bf9782743a44174c8d11d3497c70356ffc282903f09eef7728fb3cef96c84372
+[probe-artifacts-v4/build]   | Finalizing artifact upload
+[probe-artifacts-v4/build]   | Artifact dist.zip successfully finalized. Artifact ID 1281379241
+[probe-artifacts-v4/build]   | Artifact dist has been successfully uploaded! Final size is 169 bytes. Artifact ID is 1281379241
+[probe-artifacts-v4/build]   | Artifact download URL: https://github.com/fullstack-school/act-vs-github/actions/runs/1/artifacts/1281379241
+[probe-artifacts-v4/build]   ✅  Success - Main actions/upload-artifact@v4 [325.374831ms]
+[probe-artifacts-v4/build]   ⚙  ::set-output:: artifact-digest=bf9782743a44174c8d11d3497c70356ffc282903f09eef7728fb3cef96c84372
+[probe-artifacts-v4/build]   ⚙  ::set-output:: artifact-url=https://github.com/fullstack-school/act-vs-github/actions/runs/1/artifacts/1281379241
+[probe-artifacts-v4/build]   ⚙  ::set-output:: artifact-id=1281379241
+[probe-artifacts-v4/build] ⭐ Run Complete job
+[probe-artifacts-v4/build] Cleaning up container for job build
+[probe-artifacts-v4/build]   ✅  Success - Complete job
+[probe-artifacts-v4/build] 🏁  Job succeeded
+[probe-artifacts-v4/verify] ⭐ Run Set up job
+[probe-artifacts-v4/verify] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[probe-artifacts-v4/verify]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=false
+[probe-artifacts-v4/verify]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-artifacts-v4/verify]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-artifacts-v4/verify]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[probe-artifacts-v4/verify]   ✅  Success - Set up job
+[probe-artifacts-v4/verify]   ☁  git clone 'https://github.com/actions/download-artifact' # ref=v4
+[probe-artifacts-v4/verify] ⭐ Run Main actions/download-artifact@v4
+[probe-artifacts-v4/verify]   🐳  docker cp src=/home/runner/.cache/act/actions-download-artifact@v4/ dst=/var/run/act/actions/actions-download-artifact@v4/
+[probe-artifacts-v4/verify]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.24.0/x64/bin/node /var/run/act/actions/actions-download-artifact@v4/dist/index.js] user= workdir=
+[probe-artifacts-v4/verify]   | Downloading single artifact
+[probe-artifacts-v4/verify]   | (node:31) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[probe-artifacts-v4/verify]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[probe-artifacts-v4/verify]   | Preparing to download the following artifacts:
+[probe-artifacts-v4/verify]   | - dist (ID: 1281379241, Size: 4096, Expected Digest: undefined)
+[probe-artifacts-v4/verify]   | Redirecting to blob download url: http://127.0.0.1:34567/twirp/github.actions.results.api.v1.ArtifactService/DownloadArtifact
+[probe-artifacts-v4/verify]   | Starting download of artifact to: /home/runner/work/act-vs-github/act-vs-github/dist
+[probe-artifacts-v4/verify]   | (node:31) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+[probe-artifacts-v4/verify]   | SHA256 digest of downloaded artifact is bf9782743a44174c8d11d3497c70356ffc282903f09eef7728fb3cef96c84372
+[probe-artifacts-v4/verify]   | Artifact download completed successfully.
+[probe-artifacts-v4/verify]   | Total of 1 artifact(s) downloaded
+[probe-artifacts-v4/verify]   | Download artifact has finished successfully
+[probe-artifacts-v4/verify]   ✅  Success - Main actions/download-artifact@v4 [260.25031ms]
+[probe-artifacts-v4/verify]   ⚙  ::set-output:: download-path=/home/runner/work/act-vs-github/act-vs-github/dist
+[probe-artifacts-v4/verify] ⭐ Run Main cat dist/built-at.txt
+[probe-artifacts-v4/verify]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/1] user= workdir=
+[probe-artifacts-v4/verify]   | Sun Dec 20 03:19:40 UTC 2026
+[probe-artifacts-v4/verify]   ✅  Success - Main cat dist/built-at.txt [42.062613ms]
+[probe-artifacts-v4/verify] ⭐ Run Complete job
+[probe-artifacts-v4/verify] Cleaning up container for job verify
+[probe-artifacts-v4/verify]   ✅  Success - Complete job
+[probe-artifacts-v4/verify] 🏁  Job succeeded

@@ -1,0 +1,214 @@
+{
+  "run": {
+    "head_sha": "67c81702f9798b718ee415e4dd95e60cb5350903",
+    "html_url": "https://github.com/fullstack-school/act-vs-github/actions/runs/50574726907",
+    "id": 50574726907,
+    "run_started_at": "2026-12-20T03:16:46Z"
+  },
+  "github": {
+    "fixture": {
+      "conclusion": "failure",
+      "seconds": 5,
+      "jobs": [
+        "test: failure"
+      ]
+    },
+    "artifacts": {
+      "conclusion": "success",
+      "seconds": 10,
+      "jobs": [
+        "build: success",
+        "verify: success"
+      ]
+    },
+    "postgres-label": {
+      "conclusion": "failure",
+      "seconds": 24,
+      "jobs": [
+        "test: failure"
+      ]
+    },
+    "token": {
+      "conclusion": "failure",
+      "seconds": 2,
+      "jobs": [
+        "status: failure"
+      ]
+    },
+    "tools": {
+      "conclusion": "success",
+      "seconds": 4,
+      "jobs": [
+        "tools: success"
+      ]
+    },
+    "timeout": {
+      "conclusion": "cancelled",
+      "seconds": 75,
+      "jobs": [
+        "slow: cancelled"
+      ]
+    },
+    "artifacts-v4": {
+      "conclusion": "success",
+      "seconds": 12,
+      "jobs": [
+        "build: success",
+        "verify: success"
+      ]
+    },
+    "postgres-localhost": {
+      "conclusion": "success",
+      "seconds": 13,
+      "jobs": [
+        "test: success"
+      ]
+    },
+    "cache": {
+      "conclusion": "success",
+      "seconds": 7,
+      "jobs": [
+        "save: success",
+        "restore: success"
+      ]
+    }
+  },
+  "act": [
+    {
+      "probe": "postgres-localhost",
+      "variant": "first-run",
+      "exit": 1,
+      "seconds": 0.2,
+      "skippedJobs": 0,
+      "outcome": "fail"
+    },
+    {
+      "probe": "postgres-localhost",
+      "variant": "medium-defaults",
+      "exit": 0,
+      "seconds": 0.3,
+      "skippedJobs": 1,
+      "outcome": "skipped"
+    },
+    {
+      "probe": "image-pull",
+      "variant": "catthehacker/ubuntu:act-24.04",
+      "exit": 0,
+      "seconds": 24.1,
+      "skippedJobs": 0,
+      "outcome": "pull"
+    },
+    {
+      "probe": "postgres-localhost",
+      "variant": "mapped",
+      "exit": 0,
+      "seconds": 32.1,
+      "skippedJobs": 0,
+      "outcome": "pass"
+    },
+    {
+      "probe": "postgres-label",
+      "variant": "mapped",
+      "exit": 1,
+      "seconds": 6,
+      "skippedJobs": 0,
+      "outcome": "fail"
+    },
+    {
+      "probe": "artifacts",
+      "variant": "no-server",
+      "exit": 1,
+      "seconds": 11.2,
+      "skippedJobs": 0,
+      "outcome": "fail"
+    },
+    {
+      "probe": "artifacts",
+      "variant": "artifact-server",
+      "exit": 1,
+      "seconds": 85,
+      "skippedJobs": 0,
+      "outcome": "fail"
+    },
+    {
+      "probe": "artifacts-v4",
+      "variant": "artifact-server",
+      "exit": 0,
+      "seconds": 18.5,
+      "skippedJobs": 0,
+      "outcome": "pass"
+    },
+    {
+      "probe": "cache",
+      "variant": "mapped",
+      "exit": 0,
+      "seconds": 62.2,
+      "skippedJobs": 0,
+      "outcome": "pass"
+    },
+    {
+      "probe": "token",
+      "variant": "gh-fallback",
+      "exit": 0,
+      "seconds": 0.7,
+      "skippedJobs": 0,
+      "outcome": "pass"
+    },
+    {
+      "probe": "token",
+      "variant": "with-token",
+      "exit": 0,
+      "seconds": 0.7,
+      "skippedJobs": 0,
+      "outcome": "pass"
+    },
+    {
+      "probe": "token",
+      "variant": "no-token",
+      "exit": 1,
+      "seconds": 0.5,
+      "skippedJobs": 0,
+      "outcome": "fail"
+    },
+    {
+      "probe": "fixture",
+      "variant": "committed-only",
+      "exit": 1,
+      "seconds": 1.6,
+      "skippedJobs": 0,
+      "outcome": "fail"
+    },
+    {
+      "probe": "fixture",
+      "variant": "untracked-file",
+      "exit": 0,
+      "seconds": 3.3,
+      "skippedJobs": 0,
+      "outcome": "pass"
+    },
+    {
+      "probe": "timeout",
+      "variant": "mapped",
+      "exit": 0,
+      "seconds": 75.3,
+      "skippedJobs": 0,
+      "outcome": "pass"
+    },
+    {
+      "probe": "tools",
+      "variant": "mapped",
+      "exit": 1,
+      "seconds": 0.3,
+      "skippedJobs": 0,
+      "outcome": "fail"
+    },
+    {
+      "probe": "postgres-localhost",
+      "variant": "warm",
+      "exit": 1,
+      "seconds": 0.2,
+      "skippedJobs": 0,
+      "outcome": "fail"
+    }
+  ]
+}

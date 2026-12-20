@@ -1,0 +1,24 @@
+time="2026-12-20T03:22:13Z" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+[probe-tools/tools] ⭐ Run Set up job
+[probe-tools/tools] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[probe-tools/tools]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=false
+[probe-tools/tools]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-tools/tools]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[probe-tools/tools]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[probe-tools/tools]   ✅  Success - Set up job
+[probe-tools/tools] ⭐ Run Main missing=""
+for t in psql gh jq aws; do command -v "$t" >/dev/null || missing="$missing $t"; done
+echo "missing:${missing:- none}"
+test -z "$missing"
+[probe-tools/tools]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/0] user= workdir=
+[probe-tools/tools]   | missing: psql gh aws
+[probe-tools/tools]   ❌  Failure - Main missing=""
+for t in psql gh jq aws; do command -v "$t" >/dev/null || missing="$missing $t"; done
+echo "missing:${missing:- none}"
+test -z "$missing"
+ [41.705265ms]
+[probe-tools/tools] exitcode '1': failure
+[probe-tools/tools] ⭐ Run Complete job
+[probe-tools/tools]   ✅  Success - Complete job
+[probe-tools/tools] 🏁  Job failed
+Error: Job 'tools' failed

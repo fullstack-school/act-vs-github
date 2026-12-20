@@ -1,0 +1,17 @@
+after postgres-localhost/mapped:
+after postgres-label/mapped:
+act-probe-postgres-label-test-189a9b48aae034fc8f1c5735961324f6cb21d013189d727c748fdd995f04c406 | Up 5 seconds | 
+act-probe-postgres-label-test-189a9b48aae034fc8f1c5735961324f6c-50c6d0079a54c583d261fbb3fec67f9c1e01cf236d2e1846be26e3d910b2c63b | Up 5 seconds (healthy) | 0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+after tools/mapped:
+act-probe-tools-tools-dd529a7f846563b4334ddc7caa7c833b78660e960b6c44af13449b85a3141177 | Up Less than a second | 
+act-probe-token-status-597a3f75427c5ddadc6f3ec7e65b8e40bd9b7dae75eb4ef34b6ed47606c6deb0 | Up About a minute | 
+act-probe-artifacts-build-1db0874c9b40dfce8c377169ed16e10fab45030a1693633c362af286417e07d5 | Up 4 minutes | 
+act-probe-postgres-label-test-189a9b48aae034fc8f1c5735961324f6cb21d013189d727c748fdd995f04c406 | Up 4 minutes | 
+act-probe-postgres-label-test-189a9b48aae034fc8f1c5735961324f6c-50c6d0079a54c583d261fbb3fec67f9c1e01cf236d2e1846be26e3d910b2c63b | Up 4 minutes (healthy) | 0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+after postgres-localhost/warm:
+act-probe-postgres-localhost-test-a0dd6cd44ed9474c7aaf4ccf43793-af412e4cd3d9d52f9b72987fd39a03a5e74b2127f6a3360d69eccfddbdd7f4de | Created | 
+act-probe-tools-tools-dd529a7f846563b4334ddc7caa7c833b78660e960b6c44af13449b85a3141177 | Up Less than a second | 
+act-probe-token-status-597a3f75427c5ddadc6f3ec7e65b8e40bd9b7dae75eb4ef34b6ed47606c6deb0 | Up About a minute | 
+act-probe-artifacts-build-1db0874c9b40dfce8c377169ed16e10fab45030a1693633c362af286417e07d5 | Up 4 minutes | 
+act-probe-postgres-label-test-189a9b48aae034fc8f1c5735961324f6cb21d013189d727c748fdd995f04c406 | Up 4 minutes | 
+act-probe-postgres-label-test-189a9b48aae034fc8f1c5735961324f6c-50c6d0079a54c583d261fbb3fec67f9c1e01cf236d2e1846be26e3d910b2c63b | Up 4 minutes (healthy) | 0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
