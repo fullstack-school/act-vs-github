@@ -48,11 +48,14 @@ MAP=(-P "ubuntu-24.04=$IMAGE" --pull=false)
 TOKEN=(-s "GITHUB_TOKEN=$GITHUB_TOKEN")
 
 run postgres-localhost mapped "${MAP[@]}"
+ps() { echo "after $1:"; docker ps -a --format '{{.Names}} | {{.Status}} | {{.Ports}}'; }
+ps postgres-localhost/mapped >> results/docker-ps.txt
 run postgres-label mapped "${MAP[@]}"
+ps postgres-label/mapped >> results/docker-ps.txt
 run artifacts no-server "${MAP[@]}"
 run artifacts artifact-server "${MAP[@]}" --artifact-server-path "$PWD/results/act-artifacts"
 run artifacts-v4 artifact-server "${MAP[@]}" --artifact-server-path "$PWD/results/act-artifacts"
-run cache mapped "${MAP[@]}"
+run cache mapped "${MAP[@]}" --json
 # No -s: act fills GITHUB_TOKEN from `gh auth token`, which here reads the runner's own token.
 run token gh-fallback "${MAP[@]}"
 run token with-token "${MAP[@]}" "${TOKEN[@]}"
@@ -65,6 +68,8 @@ rm -rf fixtures
 run timeout mapped "${MAP[@]}"
 run tools mapped "${MAP[@]}"
 # A second run of the service job, once every image and action is cached.
+ps tools/mapped >> results/docker-ps.txt
 run postgres-localhost warm "${MAP[@]}"
+ps postgres-localhost/warm >> results/docker-ps.txt
 # #endregion
 exit 0
