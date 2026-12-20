@@ -3,6 +3,8 @@
 name: compare
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [measure]
 permissions:
   contents: read
 jobs:
