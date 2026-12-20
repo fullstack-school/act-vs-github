@@ -14,6 +14,8 @@ jobs:
     uses: ./.github/workflows/probe-postgres-label.yml
   gh-artifacts:
     uses: ./.github/workflows/probe-artifacts.yml
+  gh-artifacts-v4:
+    uses: ./.github/workflows/probe-artifacts-v4.yml
   gh-cache:
     uses: ./.github/workflows/probe-cache.yml
   gh-token:
@@ -44,7 +46,7 @@ jobs:
         with: { name: act-results, path: results }
 
   report:
-    needs: [gh-postgres-localhost, gh-postgres-label, gh-artifacts, gh-cache, gh-token, gh-fixture, gh-timeout, gh-tools, act]
+    needs: [gh-postgres-localhost, gh-postgres-label, gh-artifacts, gh-artifacts-v4, gh-cache, gh-token, gh-fixture, gh-timeout, gh-tools, act]
     if: always()
     runs-on: ubuntu-24.04
     permissions:

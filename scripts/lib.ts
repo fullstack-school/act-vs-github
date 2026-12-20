@@ -9,7 +9,7 @@ export type GithubResult = { conclusion: string; seconds: number; jobs: string[]
 export function githubByProbe(jobs: GithubJob[]): Map<string, GithubResult> {
   const out = new Map<string, GithubResult>();
   for (const job of jobs) {
-    const m = /^gh-([a-z-]+) \/ (.+)$/.exec(job.name);
+    const m = /^gh-([a-z0-9-]+) \/ (.+)$/.exec(job.name);
     if (!m || !job.completed_at) continue;
     const [, probe, name] = m;
     const prev = out.get(probe);

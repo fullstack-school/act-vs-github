@@ -32,8 +32,12 @@ run() {
 }
 
 # #region runs
-# 1. act's defaults: no platform mapping for ubuntu-24.04.
-run postgres-localhost no-mapping
+# 1. A first run with no config: act asks which image size to use, and with no terminal it exits.
+run postgres-localhost first-run
+# The config act's own prompt writes for "Medium": it maps ubuntu-latest, 22.04, 20.04 and 18.04.
+mkdir -p ~/.config/act
+printf -- '-P ubuntu-latest=catthehacker/ubuntu:act-latest\n-P ubuntu-22.04=catthehacker/ubuntu:act-22.04\n-P ubuntu-20.04=catthehacker/ubuntu:act-20.04\n-P ubuntu-18.04=catthehacker/ubuntu:act-18.04\n' > ~/.config/act/actrc
+run postgres-localhost medium-defaults
 
 # 2. The image, pulled once and timed: the cold start a first local run pays.
 start=$(now); docker pull -q "$IMAGE"; end=$(now)
@@ -47,9 +51,13 @@ run postgres-localhost mapped "${MAP[@]}"
 run postgres-label mapped "${MAP[@]}"
 run artifacts no-server "${MAP[@]}"
 run artifacts artifact-server "${MAP[@]}" --artifact-server-path "$PWD/results/act-artifacts"
+run artifacts-v4 artifact-server "${MAP[@]}" --artifact-server-path "$PWD/results/act-artifacts"
 run cache mapped "${MAP[@]}"
-run token no-token "${MAP[@]}"
+# No -s: act fills GITHUB_TOKEN from `gh auth token`, which here reads the runner's own token.
+run token gh-fallback "${MAP[@]}"
 run token with-token "${MAP[@]}" "${TOKEN[@]}"
+# No token anywhere: no -s, no GITHUB_TOKEN or GH_TOKEN for gh to find.
+GITHUB_TOKEN= GH_TOKEN= run token no-token "${MAP[@]}"
 run fixture committed-only "${MAP[@]}"
 mkdir -p fixtures && echo '{"notes":["one","two"]}' > fixtures/local-seed.json
 run fixture untracked-file "${MAP[@]}"
@@ -57,6 +65,6 @@ rm -rf fixtures
 run timeout mapped "${MAP[@]}"
 run tools mapped "${MAP[@]}"
 # A second run of the service job, once every image and action is cached.
-run postgres-label warm "${MAP[@]}"
+run postgres-localhost warm "${MAP[@]}"
 # #endregion
 exit 0

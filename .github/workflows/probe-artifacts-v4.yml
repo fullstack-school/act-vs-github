@@ -1,0 +1,17 @@
+# The same build-then-test split on upload-artifact and download-artifact v4.
+name: probe-artifacts-v4
+on: [workflow_call, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: mkdir -p dist && date -u > dist/built-at.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist }
+  verify:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - run: cat dist/built-at.txt
